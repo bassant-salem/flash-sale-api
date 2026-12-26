@@ -99,7 +99,7 @@ k6 run loadtests/checkout.js
 - The failure only shows under realistic parallel load, so load testing is part of correctness, not an extra.
 - Connection pool size and `max_connections` are real concurrency limits that interact with load.
 
-## 8. Next: Phase 2, fixing correctness
+## 7. Next: Phase 2, fixing correctness
 
 Compare three strategies against the same test and record orders created, oversell, p95 latency and throughput:
 
