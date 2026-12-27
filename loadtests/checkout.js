@@ -3,6 +3,8 @@ import { Counter } from 'k6/metrics';
 
 const created = new Counter('orders_created');
 const soldOut = new Counter('sold_out');
+const busy = new Counter('busy_503');
+http.setResponseCallback(http.expectedStatuses(201, 409));
 
 export const options = {
     scenarios: {
@@ -33,4 +35,5 @@ export default function () {
 
     if (res.status === 201) created.add(1);
     else if (res.status === 409) soldOut.add(1);
+    else if (res.status === 503) busy.add(1);
 }
